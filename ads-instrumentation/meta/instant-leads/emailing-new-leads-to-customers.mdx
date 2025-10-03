@@ -1,0 +1,344 @@
+---
+title: "Emailing New Leads to Customers"
+description: "Step-by-step guide to set up automated email delivery for Facebook Instant Lead Ads using Zapier and Resend"
+---
+
+## Overview
+
+This guide will walk you through setting up a Zapier automation that instantly emails new Facebook lead information to your customer whenever someone submits an Instant Lead Ad form. This ensures customers receive lead notifications in real-time without manual intervention.
+
+<Note>
+  **Template Zap Location**: All ad instrumentation Zaps are stored in our [Ads
+  Instrumentation Zapier
+  Folder](https://zapier.com/app/assets/zaps/folders/2953068)
+</Note>
+
+## Prerequisites
+
+Before you begin, ensure you have:
+
+- Access to the MEGA Zapier account
+- Access to the customer's Facebook Business Page
+- The customer's preferred email address for receiving leads
+- Access to our [template Zap](https://zapier.com/webintent/edit-zap/324811106)
+
+---
+
+## Step 1: Duplicate the Template Zap
+
+1. Navigate to the [Email Leads template Zap](https://zapier.com/webintent/edit-zap/324811106)
+2. Click the **"Use this Zap"** or **"Duplicate"** button (depending on your Zapier interface)
+3. The duplicated Zap will open in the editor
+4. Rename the Zap to: `Email Leads to [Customer Name]`
+
+---
+
+## Step 2: Configure Facebook Lead Ads Trigger
+
+<img
+  src="/images/zapier-email-leads.png"
+  alt="Facebook Lead Ads Page Selection"
+/>
+
+### 2.1 Select the Customer's Facebook Page
+
+1. Click on the **"1. New Lead"** step in your Zap
+2. Navigate to the **"Configure"** tab
+3. In the **"Page"** dropdown, select the customer's Facebook Business Page
+4. In the **"Form"** dropdown, select the specific lead form you want to track
+   - If the form doesn't appear, you may need to refresh the list
+   - Ensure the form is published and active on Facebook
+
+<Warning>
+  **Important**: When you update a form in Facebook, it gets assigned a new form
+  ID. You must reselect it from the dropdown menu to ensure the Zap continues
+  working.
+</Warning>
+
+### 2.2 Test the Trigger
+
+1. Click **"Test trigger"** at the bottom of the Configure tab
+2. Zapier will fetch a recent lead from Facebook
+3. Verify that lead data appears correctly
+4. If no test data is available, you may need to submit a test lead through the Facebook form first
+
+---
+
+## Step 3: Configure Resend Email Action
+
+<img src="/images/resend-email-leads.png" alt="Resend Email Configuration" />
+
+<Warning>
+  **CRITICAL FIRST STEP**: Before testing, change the "To" email to **your own
+  email address**. This ensures test emails only go to you, not to the customer.
+</Warning>
+
+### 3.1 Set Your Email for Testing
+
+1. Click on the **"2. Send Email"** step in your Zap
+2. Navigate to the **"Configure"** tab
+3. In the **"To"** field, **remove the customer's email** and **enter your own email address**
+
+### 3.2 Configure Email Fields
+
+Keep the **"From"** field as:
+
+```
+hello@gomega.ai
+```
+
+Set the **"Subject"** field to:
+
+```
+New Lead: [Full Name field from Step 1]
+```
+
+The subject should dynamically insert the lead's name using the Facebook trigger data. In Zapier:
+
+- Click the subject field
+- Click the **"+"** icon to insert data
+- Select **"1. Full Name"** from the Facebook Lead Ads step
+- Final subject format: `New Lead: 1. Full Name`
+
+<Info>
+  This dynamic subject line helps customers quickly identify which lead came in
+  without opening the email.
+</Info>
+
+### 3.3 Configure HTML Email Body
+
+**Do not modify the HTML template**. The existing HTML template is pre-configured with:
+
+- Proper email formatting
+- Dark mode support
+- Mobile-responsive design
+- All necessary lead field mappings
+
+**Your only task**: Verify that all fields from the Facebook trigger (Step 1) are properly mapped in the HTML.
+
+Common fields that should be mapped:
+
+- `1. Full Name` - Lead's full name
+- `1. Email` - Lead's email address
+- `1. Phone Number` - Lead's phone number
+- `1. [Custom Field]` - Any custom form fields specific to this lead form
+
+<Tip>
+  To check field mappings: 1. Look through the HTML and find instances where
+  data is inserted (they appear as blue/purple pills in Zapier) 2. Confirm each
+  mapped field comes from **"1. New Lead"** (the Facebook trigger) 3. If a field
+  appears unmapped or empty, click it and reselect the correct field from Step 1
+</Tip>
+
+---
+
+## Step 4: Test the Zap with Your Email
+
+<Warning>
+  **DO NOT skip this step!** Testing with your own email first prevents
+  accidentally sending test data to customers.
+</Warning>
+
+### 4.1 Run a Test
+
+1. At the top of the Zap editor, click **"Test & Continue"** on the Resend step
+2. Zapier will send a test email using the sample lead data
+3. The email will be sent to **your email address** (the one you entered in Step 3.1)
+
+### 4.2 Verify the Email
+
+Check your inbox and confirm:
+
+- ✅ Email subject line shows: `New Lead: [Lead Name]`
+- ✅ Email displays the lead's full name
+- ✅ Email displays the lead's email address
+- ✅ Email displays the lead's phone number
+- ✅ All custom form fields appear with correct data
+- ✅ Email formatting looks professional and readable
+- ✅ Email is mobile-responsive (check on your phone if possible)
+- ✅ No fields show "null" or appear empty
+
+<Tip>
+  If any fields are missing or show incorrect data, return to Step 3.3 and
+  verify the field mappings in the HTML template.
+</Tip>
+
+---
+
+## Step 5: Send Validation Screenshot to MEGA Contact
+
+Before proceeding to the final step, you must get approval from your MEGA employee contact.
+
+### 5.1 Capture the Test Email
+
+1. Open the test email you received in your inbox
+2. Take a **full screenshot** showing:
+   - The email subject line
+   - All lead fields (name, email, phone, custom fields)
+   - Proper formatting
+
+### 5.2 Send for Validation
+
+1. Send the screenshot to your assigned MEGA employee contact
+2. Include a message like:
+
+   ```
+   Hi [Contact Name],
+
+   I've set up the lead email automation for [Customer Name].
+   Please review this test email to confirm all fields are
+   displaying correctly before I enable the Zap.
+
+   Customer's email that will receive leads: [customer@email.com]
+   ```
+
+3. **Wait for approval** before proceeding to Step 6
+
+---
+
+## Step 6: Update to Customer's Email
+
+<Warning>
+  **Only proceed after receiving approval from your MEGA contact!**
+</Warning>
+
+1. Return to the **"2. Send Email"** step in your Zap
+2. In the **"To"** field, **remove your email address**
+3. **Enter the customer's email address** (the one provided in the project brief)
+4. Double-check the email address for typos
+
+---
+
+## Step 7: Enable the Zap
+
+You're ready to go live! 🎉
+
+### 7.1 Publish the Zap
+
+1. At the top-right of the Zap editor, click **"Publish"**
+2. Confirm you want to enable the Zap
+3. The Zap will now activate and start monitoring for new leads
+
+### 7.2 Verify the Zap is Running
+
+1. Check that the toggle switch shows **"ON"** (blue)
+2. The Zap status should show **"Published"**
+3. Return to the [Ads Instrumentation Zapier Folder](https://zapier.com/app/assets/zaps/folders/2953068) to confirm the Zap appears in the active list
+
+---
+
+## Step 8: Mark Task Complete
+
+### 8.1 Final Checklist
+
+Before marking the task as complete, confirm:
+
+- ✅ Zap is enabled and published
+- ✅ Customer's correct email is in the "To" field
+- ✅ Facebook page and form are correctly selected
+- ✅ All lead fields map correctly in the email HTML
+- ✅ Test email was approved by MEGA contact
+- ✅ Zap is located in the [Ads Instrumentation folder](https://zapier.com/app/assets/zaps/folders/2953068)
+- ✅ Zap name includes customer name: `Email Leads to [Customer Name]`
+
+### 8.2 Notify Your MEGA Contact
+
+Send a final message to your MEGA employee contact:
+
+```
+Hi [Contact Name],
+
+The lead email automation for [Customer Name] is now live!
+
+Zap Name: Email Leads to [Customer Name]
+Customer Email: [customer@email.com]
+Facebook Page: [Page Name]
+Lead Form: [Form Name]
+
+The Zap is enabled and will send emails immediately when new leads come in.
+```
+
+---
+
+## Troubleshooting
+
+### Zap Isn't Triggering
+
+- Verify the Facebook form is published and active
+- Check that the correct form is selected (form IDs change when forms are updated)
+- Ensure the Facebook connection in Zapier is still authorized
+
+### Email Not Sending
+
+- Check that Resend connection is authorized
+- Verify the customer's email address is correct
+- Check Zap History for error messages
+
+### Fields Showing as Empty
+
+- Return to the Resend step configuration
+- Verify all fields are mapped from "1. New Lead" (Facebook trigger)
+- Reselect any fields that appear broken or unmapped
+
+### Customer Reports Not Receiving Emails
+
+- Check the customer's spam folder
+- Verify the "To" email address is correct
+- Check Zap History to confirm emails are being sent
+- Ensure the Zap is still enabled (toggle is ON)
+
+---
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Naming Conventions">
+    Always name your Zaps clearly with the customer name included:
+    - ✅ Good: `Email Leads to Ultimate Image MedSpa`
+    - ❌ Bad: `New Zap` or `Lead Email`
+  </Accordion>
+
+<Accordion title="Folder Organization">
+  Keep all ad instrumentation Zaps in the [Ads Instrumentation
+  folder](https://zapier.com/app/assets/zaps/folders/2953068) for easy
+  management.
+</Accordion>
+
+<Accordion title="Test Before Going Live">
+  Always test with your own email first. This prevents sending test or malformed
+  data to customers and maintains professionalism.
+</Accordion>
+
+<Accordion title="Form Updates Require Zap Updates">
+  If a customer updates their Facebook lead form, the form ID changes. You must
+  update the Zap's trigger to select the new form version.
+</Accordion>
+
+  <Accordion title="Monitor Zap Performance">
+    Check Zap History periodically to ensure leads are flowing correctly and no errors are occurring.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Need Help?
+
+If you encounter issues not covered in this guide:
+
+1. Check the [Zap History](https://zapier.com/app/zap-history) for error details
+2. Review [Zapier's troubleshooting documentation](https://help.zapier.com/)
+3. Contact your MEGA employee contact with:
+   - Zap name
+   - Customer name
+   - Screenshot of the error (if applicable)
+   - Description of what's not working
+
+---
+
+<Card title="Quick Reference" icon="bookmark">
+  **Template Zap**: [Click
+  here](https://zapier.com/webintent/edit-zap/324811106) **Zapier Folder**: [Ads
+  Instrumentation](https://zapier.com/app/assets/zaps/folders/2953068) **From
+  Email**: `hello@gomega.ai` **Subject Format**: `New Lead: [Full Name]`
+  **Critical Rule**: Always test with your email first! ⚠️
+</Card>
